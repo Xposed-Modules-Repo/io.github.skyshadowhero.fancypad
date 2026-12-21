@@ -24,38 +24,6 @@
    「右键菜单」「分栏无级」另需把目标应用加进作用域，并**强停该应用**让它重新被注入（例如 `mark.via`）
 4. `system` / `com.android.systemui` / 安全中心是开机注入的 → **重启一次平板**；输入法侧只需重启输入法进程
 
-## 构建
-
-需要 JDK 21+ 与 Android SDK `compileSdk 37` / `compileSdkMinor 2`。
-
-| 组件 | 版本 |
-|---|---|
-| Gradle | 9.4.1 |
-| AGP | 9.2.1 |
-| Kotlin Compose 插件 | 2.4.20 |
-| Miuix | 0.9.5-beta04 |
-
-```bash
-echo "sdk.dir=/path/to/Android/SDK" > local.properties
-./gradlew :app:assembleDebug         # 或 assembleRelease
-./gradlew :app:testDebugUnitTest     # 纯 JVM 单测
-```
-
-> Hook 与 UI 依赖系统环境，仍需真机验收。
-
-## 工程结构
-
-```
-app/src/main/
-├── java/io/github/skyshadowhero/fancypad/
-│   ├── hooks/       # LSPosed Hook 与随手写引擎
-│   ├── ui/          # Miuix 设置界面
-│   └── data/        # 配置与持久化
-├── res/             # Android 资源与光标素材
-└── resources/META-INF/xposed/ # 模块入口和默认作用域
-app/src/test/        # 纯 JVM 单测
-tools/cursor/        # 光标素材生成工具
-```
 
 ## 许可
 
